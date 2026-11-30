@@ -2,13 +2,34 @@
 
 When writing or editing game code in this directory, follow these standards.
 
-## Studio Layout
+## Studio Layout: games are git submodules
 
-Each game lives in `src/<game>/` and is **its own git repository** with its own
-remote. This studio repository ignores `src/*/` (see `.gitignore`): commit game
-changes inside the game's repository, on a task branch, per
-`.claude/docs/parallel-work.md`. Game-specific rules (engine version, render
-pipeline, platform) belong in that game's own `CLAUDE.md`/`AGENTS.md`, not here.
+Each game lives in `src/<game>/` as **its own git repository**, attached to the
+studio as a git submodule. The studio records which commit of the game it uses;
+the game's code, assets and history stay in the game's repository.
+
+| Task | Command (from the studio root) |
+|---|---|
+| Attach a game | `git submodule add -b main <game-repo-url> src/<game>` then commit `.gitmodules` + `src/<game>` |
+| Clone studio with games | `git clone --recurse-submodules <studio-url>` |
+| Games missing after a plain clone | `git submodule update --init --recursive` |
+| Work on the game | `cd src/<game>` and use git there as in any repo: branch, commit, push go to the **game's** remote |
+| Record the game's new commit in the studio | `git add src/<game>` then commit in the studio |
+| Pull the latest game commit | `git submodule update --remote src/<game>` |
+| Detach a game | `git submodule deinit -f src/<game>` then `git rm src/<game>` |
+
+Rules:
+
+- Commit inside `src/<game>/` first, then the pointer in the studio. A studio
+  commit that points at a game commit nobody pushed cannot be cloned elsewhere.
+- A submodule checkout starts on a detached HEAD: `git switch <branch>` inside
+  `src/<game>` before committing there.
+- Games that store art/audio with Git LFS need `git lfs install` on the machine
+  before cloning, or the files arrive as pointer stubs.
+- Pushing the game and pushing the studio are both `push_deploy` (always ask).
+- Game-specific rules (engine version, render pipeline, platform) belong in the
+  game's own `CLAUDE.md`/`AGENTS.md`, not here. Set `engine.code_root` in
+  `project.yaml` to the game's code folder (e.g. `src/<game>/Assets` for Unity).
 
 ## Engine Version Warning
 

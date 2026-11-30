@@ -16,6 +16,17 @@ Entry format:
 
 ---
 
+## 2026-11-30 — Games attach as submodules; game content is not ignored
+> "xoá các phần như asset art project đi để lần sau clone lại project khác nhanh hơn chứ không phai ingore làm các project khác k commit được asset, src thì sẽ có repo riêng nên sẽ gắn 1 repo khác vào"
+
+**Why:** The studio is a clean base to clone for each new project. Ignoring
+`assets/` or design docs would stop those projects from committing their own
+content; games already have their own repositories.
+**How to apply:** The studio ships with no game content. A project attaches its
+game with `git submodule add` at `src/<game>/` (`src/CLAUDE.md`). `assets/`,
+`design/` and `docs/` are not ignored. The studio is a separate folder
+(`~/UnityProjects/ai-studio`); older project folders are never edited to build it.
+
 ## 2026-11-29 — Studio becomes its own repository
 > "bản này sẽ ko liên quan repo cũ nữa"
 
@@ -29,8 +40,8 @@ reviewed here. The MIT notice of the original template stays in `LICENSE`.
 
 **Why:** Game projects are large (Unity `Library/`, art, audio) and already have
 their own repositories.
-**How to apply:** `src/<game>/`, `assets/` content and game GDDs stay out of this
-repository (`.gitignore`). Commit game work inside the game's own repository.
+**How to apply:** Superseded in part on 2026-11-30: games attach as submodules,
+and game content is not ignored. Commit game work inside the game's repository.
 
 ## 2026-11-29 — Parallel engine runs
 > "2 worktree thì sẽ không liên quan gì nhau như 2 developer muốn test song song"

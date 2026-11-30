@@ -176,11 +176,7 @@ $RECYCLE.BIN/
 /reports/
 /test-results/
 
-# === Studio: games and their content live in their own repositories ===
-# Each src/<game>/ is a separate git repo (see src/CLAUDE.md).
-/src/*/
-# Game art/audio and game-specific design documents.
-/assets/
-/design/gdd/
-/design/*.docx
-/docs/*.docx
+# === Studio: games are git submodules in src/<game>/ (see src/CLAUDE.md) ===
+# Not ignored: the submodule path is tracked as a pointer to the game's commit.
+# assets/, design/ and docs/ are not ignored either, so a project built on this
+# studio commits its own art, audio and design documents.

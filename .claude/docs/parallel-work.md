@@ -8,9 +8,13 @@ Extends the Parallel Task Protocol in `.claude/docs/coordination-rules.md`.
 - Every task that changes a game (engine project, code, assets) runs in its own
   `git worktree` of **that game's repository**, on a branch named
   `<agent-or-session>/<task>-<yyyymmdd>` cut from the integration branch.
-- Games live in `src/<game>/` and each is its own git repository (see
-  `src/CLAUDE.md`). Studio-level files (`.claude/`, `docs/`, `production/`) are
-  changed in a worktree of this studio repository instead.
+- Games live in `src/<game>/` as git submodules, each its own repository (see
+  `src/CLAUDE.md`). Create game worktrees from the game repository
+  (`git -C src/<game> worktree add ../../../<game>-<task> -b <branch>`, a sibling
+  of the studio folder), outside the
+  studio tree. Studio-level files (`.claude/`, `docs/`, `production/`) are changed
+  in a worktree of this studio repository; run `git submodule update --init` in a
+  new studio worktree before using its games.
 - Commit the project configuration (`CLAUDE.md`, `project.yaml`, ADRs) **before**
   creating worktrees, so every worktree starts with the same rules.
 - Unity: create the worktree, then clone `Library/` with `cp -cR` (APFS

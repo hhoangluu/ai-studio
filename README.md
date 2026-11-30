@@ -16,7 +16,7 @@ Nền tảng là [Claude Code Game Studios](docs/WORKFLOW-GUIDE.md) **v1.3.0** (
 | `.claude/docs/parallel-work.md` | Worktree, quyền ghi file, chạy engine song song |
 | `production/decisions.md` | Quyết định của bạn, ghi theo ngày, nằm trong repo |
 | `production/unconfirmed-adaptations.md` | Các giá trị agent tạm chọn, chờ bạn chốt |
-| `src/<game>/` | Mỗi game là một repo git riêng, không commit vào repo này |
+| `src/<game>/` | Mỗi game là một repo git riêng, gắn vào studio bằng git submodule (xem `src/CLAUDE.md`) |
 
 ## Mode tự động
 
@@ -37,6 +37,16 @@ Cơ chế chặn:
 - Rule `ask` trong `.claude/settings.json` hỏi trước `git push`, `gh pr merge` và `gh release`.
 
 ## Bắt đầu
+
+Tạo project mới từ studio rồi gắn repo game vào:
+
+```bash
+git clone <studio-url> my-project && cd my-project
+git submodule add -b main <game-repo-url> src/<game>
+git commit -m "Attach <game>"
+```
+
+Clone một project đã có game: `git clone --recurse-submodules <url>`. Nếu game dùng Git LFS, chạy `git lfs install` trước khi clone.
 
 ```bash
 claude
