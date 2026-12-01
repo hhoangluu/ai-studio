@@ -172,7 +172,12 @@
       "PowerShell(git *clean* -Xdqf*)",
       "PowerShell(git *clean* -Xqdf*)",
       "PowerShell(Get-Content *.env*)",
-      "PowerShell(*>.env*)"
+      "PowerShell(*>.env*)",
+      "Read(~/.config/aivfx/**)",
+      "Edit(~/.config/aivfx/**)",
+      "Write(~/.config/aivfx/**)",
+      "Bash(cat ~/.config/aivfx*)",
+      "Bash(*~/.config/aivfx/.env*)"
     ],
     "ask": [
       "Bash(git push*)",

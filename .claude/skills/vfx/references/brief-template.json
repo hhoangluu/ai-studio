@@ -1,0 +1,30 @@
+{
+  "id": "IceShatter",
+  "category": "hit",
+  "element": "ice",
+  "loop": false,
+  "duration": 1.2,
+  "one_liner": "An ice crystal shatters: pale blue flash, shards fly out and fall, cold mist spreads.",
+  "keyframes": [
+    { "t": 0.05, "describe": "Small bright pale-blue flash at the centre, ring starting." },
+    { "t": 0.30, "describe": "Ring at full size, 20+ shards flying outward, mist forming." },
+    { "t": 0.90, "describe": "Shards falling below centre, mist faint and wide, almost gone." }
+  ],
+  "palette": { "core": "#FFFFFF", "body": "#9FDCFF", "rim": "#6EC6FF", "smoke": "#CDEBFF" },
+  "beats": { "anticipation": [0, 0], "impact": 0.0, "body": [0.0, 0.5], "dissipation": [0.5, 1.2] },
+  "layers": [
+    { "role": "flash", "texture": "T_Glow", "blend": "additive" },
+    { "role": "shockwave", "texture": "T_Ring", "blend": "additive" },
+    { "role": "debris", "texture": "T_Streak", "blend": "additive", "notes": "stretched, gravity" },
+    { "role": "smoke", "texture": "T_Smoke", "blend": "alpha" }
+  ],
+  "budget": { "maxParticles": 150 },
+  "acceptance": [
+    "Reads as ice, not glass or electricity",
+    "Shards visibly fall by 0.8 s",
+    "No white blowout after 0.1 s"
+  ],
+  "avoid": ["Grey opaque smoke blob", "Particles leaving the frame"],
+  "replaces_existing": false,
+  "new_textures": []
+}

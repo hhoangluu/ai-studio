@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "scale": "0 = broken, 1 = weak, 2 = acceptable, 3 = strong",
+  "verdicts": {
+    "ship": "every criterion scored 2 or 3",
+    "iterate": "at least one criterion scored 0 or 1",
+    "NOT_ASSESSED": "the evidence was missing, black, or unreadable; no scores are given"
+  },
+  "criteria": {
+    "read": "At a glance, at quarter size, is it clear what happened (hit, burst, heal, pickup...)? One dominant silhouette per beat, not noise.",
+    "timing": "Clear beats: anticipation (if any) -> impact/peak -> body -> dissipation. The peak lands early for hits and explosions; nothing important happens in the last third.",
+    "layering": "Value structure: a hot core, a saturated body, a darker or softer rim/smoke. No large area clipped to pure white by stacked additive layers.",
+    "shape_change": "The main body changes shape over its life (expands, breaks up, curls, stretches) instead of only scaling and fading.",
+    "motion": "Directions, speeds, drag and gravity look physical and purposeful; sparks decelerate, debris falls, smoke rises and slows. No uniform constant-speed drift.",
+    "placement": "Sized and centred for the camera and a 1.8-unit character; nothing important is cut off by the frame edge; the effect is not lost in empty space.",
+    "tail": "The ending dissolves cleanly: no particles popping out at full opacity, no stray leftovers, no abrupt stop. Loops: no visible seam or empty start.",
+    "identity": "Matches the element and category in the manifest (ice reads as ice, a heal reads as restorative); palette and feel are consistent with that identity.",
+    "coherence": "All layers belong to one effect: shared palette, shared origin, consistent scale and timing; no layer that looks pasted from another effect."
+  },
+  "exceptions": {
+    "heal|buff|shield|aura": "No attack-style white flash or sharp impact is required; timing judges the build-up and sustain instead.",
+    "loop": "Anticipation and tail are judged as a seamless cycle; an empty first second counts against 'tail'.",
+    "charge": "Energy builds inward toward the centre; the peak is at the end.",
+    "projectile": "The strip ends at arrival; 'tail' judges the trail fade."
+  },
+  "report_fields": ["id", "evidence_id", "reviewer", "scores", "worst", "fix", "verdict", "not_assessed_reason", "observed_frames", "files_read"]
+}

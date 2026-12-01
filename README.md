@@ -16,6 +16,7 @@ Nền tảng là [Claude Code Game Studios](docs/WORKFLOW-GUIDE.md) **v1.3.0** (
 | `.claude/docs/parallel-work.md` | Worktree, quyền ghi file, chạy engine song song |
 | `production/decisions.md` | Quyết định của bạn, ghi theo ngày, nằm trong repo |
 | `production/unconfirmed-adaptations.md` | Các giá trị agent tạm chọn, chờ bạn chốt |
+| `.claude/skills/vfx/` + `packages/com.aivfx/` | Skill làm VFX Unity: brief → recipe → build → reviewer độc lập (`vfx-reviewer`) → verify; sinh texture bằng API key tuỳ chọn |
 | `src/<game>/` | Mỗi game là một repo git riêng, gắn vào studio bằng git submodule (xem `src/CLAUDE.md`) |
 
 ## Mode tự động

@@ -1,0 +1,9 @@
+{
+  "name": "AIVFX.Editor",
+  "rootNamespace": "AIVFX.EditorTools",
+  "references": ["AIVFX.Runtime"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll"],
+  "autoReferenced": false
+}

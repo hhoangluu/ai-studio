@@ -1,0 +1,6 @@
+{
+  "name": "AIVFX.Runtime",
+  "rootNamespace": "AIVFX",
+  "references": [],
+  "autoReferenced": true
+}

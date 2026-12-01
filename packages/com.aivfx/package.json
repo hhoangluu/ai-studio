@@ -1,0 +1,11 @@
+{
+  "name": "com.aivfx",
+  "version": "0.2.0",
+  "displayName": "AIVFX",
+  "description": "Recipe-driven ParticleSystem VFX for AI agents: JSON recipe -> prefab, filmstrip and clip capture for review.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

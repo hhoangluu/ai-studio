@@ -16,8 +16,11 @@ script: `e46a81e2…96b4`).
 
 ```bash
 pip3 install numpy pillow
-python3 gen_textures.py <output-folder>   # default: ../Assets/AIVFX/Textures next to the script
+python3 gen_textures.py <output-folder>   # default: ../Textures (the package defaults)
 ```
+
+A game's own textures go to `<game>/Assets/AIVFX/Textures/`; a texture there with
+the same name overrides the package default.
 
 Write to a scratch folder first and compare before overwriting a game's textures.
 
@@ -45,5 +48,6 @@ Add a new block in section 1 (single sprites) or 2 (flipbooks), call
 `save_mask("T_Name", alpha)`, keep the seed fixed so the output is reproducible,
 and document it in the game's `AGENTS.md` texture table.
 
-Planned use: the generator ships with the studio VFX skill
-(`packages/com.aivfx/Tools/`) once that skill is built.
+Part of the `com.aivfx` package and the studio `vfx` skill
+(`.claude/skills/vfx/SKILL.md`). Painted shapes that math cannot draw go through
+`.claude/skills/vfx/scripts/gen_image.py` instead.

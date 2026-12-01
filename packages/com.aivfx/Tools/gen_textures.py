@@ -3,7 +3,7 @@
 AIVFX texture generator: vẽ toàn bộ texture VFX bằng công thức toán (không dùng model sinh ảnh).
 
 Cách dùng (chạy từ thư mục gốc project):
-    python3 Tools/gen_textures.py                 # ghi đè vào Assets/AIVFX/Textures
+    python3 Tools/gen_textures.py                 # ghi đè vào Textures/ của package
     python3 Tools/gen_textures.py /duong/dan/khac  # ghi ra thư mục khác để thử
 
 Cần: Python 3.9+, numpy, pillow  ->  pip3 install numpy pillow
@@ -38,7 +38,7 @@ def gaussian_filter(a, sigma):
 import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "Assets", "AIVFX", "Textures")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "Textures")  # package defaults
 os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(7)
 
