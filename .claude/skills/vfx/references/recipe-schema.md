@@ -9,6 +9,7 @@ Recipe = `Assets/AIVFX/Recipes/NN_<ID>.json`, `name` = `<ID>`. Builder dựng pr
 - Cho mobile: tổng `maxParticles` của một effect nên dưới 150. Hạn chế các lớp additive to phủ kín màn hình (overdraw).
 - Hai shape `cone` và `hemisphere` mặc định phun theo +Z. Muốn phun lên trên thì thêm `"rotation": [-90,0,0]`.
   Shape `circle` nằm trên mặt XY. Muốn nằm trên mặt đất thì thêm `"rotation": [90,0,0]`.
+- Effect loop (aura, khiên, lửa trại): đặt `"prewarm": true` để frame đầu đã đủ dày và chỗ nối loop không lộ. Layer loop phát 1 hạt kiểu burst ở t=0 thì cho `lifetime` dài hơn `duration` khoảng 10% và fade 2 đầu, nếu không cứ hết chu kỳ là chớp tắt.
 - Layer khai báo sau sẽ được vẽ đè lên layer trước (sortingOrder = thứ tự khai báo). Nên đặt khói alpha trước, lửa hay chớp additive sau.
 
 ## Texture có sẵn (package `Packages/com.aivfx/Textures`; texture cùng tên trong `Assets/AIVFX/Textures` của game sẽ được ưu tiên)
@@ -42,6 +43,7 @@ Muốn thêm texture mới thì viết thêm một hàm trong script, đừng v�
   "name": "CoinBurst",            // tên prefab
   "description": "…",             // hiện trong demo
   "loop": false,                  // effect lặp hay one-shot
+  "prewarm": false,               // loop: bắt đầu như đã chạy sẵn 1 chu kỳ (không bị trống/mỏng lúc đầu); layer có thể ghi đè
   "duration": 1.5,                // thời lượng mặc định cho mỗi layer (giây)
   "layers": [
     {
@@ -51,7 +53,7 @@ Muốn thêm texture mới thì viết thêm một hàm trong script, đừng v�
       "blend": "additive",        // "additive" | "alpha"
       "intensity": 1.5,           // nhân độ sáng RGB (glow)
       "maxParticles": 30,
-      "duration": 1.0, "loop": false,   // tuỳ chọn, ghi đè giá trị của effect
+      "duration": 1.0, "loop": false, "prewarm": false,   // tuỳ chọn, ghi đè giá trị của effect
       "startDelay": 0,
       // số -> hằng số, [a,b] -> ngẫu nhiên trong khoảng a..b
       "lifetime": [0.6, 1.0], "speed": [3, 6], "size": [0.2, 0.4],

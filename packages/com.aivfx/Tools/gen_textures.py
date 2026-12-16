@@ -91,6 +91,9 @@ save_mask("T_Star", np.clip(star, 0, 1) * np.clip(1 - r, 0, 1) ** 0.5)
 # ring / shockwave
 ring = np.exp(-((r - 0.78) / 0.07) ** 2) + 0.35 * np.exp(-((r - 0.70) / 0.18) ** 2)
 save_mask("T_Ring", np.clip(ring, 0, 1) * (r < 1))
+# thin rim: crisp edge with a faint inner falloff (shields, bubbles, portals)
+ring_thin = np.exp(-((r - 0.85) / 0.035) ** 2) + 0.18 * np.exp(-((r - 0.78) / 0.10) ** 2)
+save_mask("T_RingThin", np.clip(ring_thin, 0, 1) * (r < 1))
 # spark streak (for stretched billboard: long along X? Unity stretched uses texture vertical axis -> make it along Y)
 streak = np.exp(-(x / 0.12) ** 2) * np.clip(1 - np.abs(y), 0, 1) ** 1.5
 save_mask("T_Streak", np.clip(streak * 1.2, 0, 1))

@@ -85,6 +85,7 @@ namespace AIVFX.EditorTools
             string name = Str(json, "name", Path.GetFileNameWithoutExtension(path));
             bool loop = Bool(json, "loop", false);
             float duration = Float(json, "duration", 1.5f);
+            bool prewarm = Bool(json, "prewarm", false);
 
             var root = new GameObject(name);
             try
@@ -102,7 +103,7 @@ namespace AIVFX.EditorTools
                     var child = new GameObject(Str(layer, "name", "Layer" + order));
                     child.transform.SetParent(root.transform, false);
                     if (layer["position"] is JArray pos) child.transform.localPosition = Vec3(pos);
-                    BuildLayer(child, layer, loop, duration, order);
+                    BuildLayer(child, layer, loop, duration, prewarm, order);
                     order++;
                 }
 
@@ -116,7 +117,7 @@ namespace AIVFX.EditorTools
             }
         }
 
-        static void BuildLayer(GameObject go, JObject L, bool effectLoop, float effectDuration, int order)
+        static void BuildLayer(GameObject go, JObject L, bool effectLoop, float effectDuration, bool effectPrewarm, int order)
         {
             var ps = go.AddComponent<ParticleSystem>();
             ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -126,6 +127,8 @@ namespace AIVFX.EditorTools
             var main = ps.main;
             main.duration = Mathf.Max(0.05f, Float(L, "duration", effectDuration));
             main.loop = Bool(L, "loop", effectLoop);
+            // Prewarm: a looping layer starts as if it already ran one full cycle (no empty ramp-up).
+            main.prewarm = main.loop && Bool(L, "prewarm", effectPrewarm);
             main.playOnAwake = true;
             main.startDelay = Curve(L["startDelay"], 0f);
             main.startLifetime = Curve(L["lifetime"], 1f);
@@ -280,6 +283,10 @@ namespace AIVFX.EditorTools
             psr.lightProbeUsage = LightProbeUsage.Off;
             psr.reflectionProbeUsage = ReflectionProbeUsage.Off;
             psr.renderMode = ParticleSystemRenderMode.Billboard;
+            // Unity clamps particles to 50% of the viewport by default; that clamp depends on the camera's
+            // aspect, so big layers (shields, fireballs) looked different in a square strip, a 16:9 clip and a
+            // portrait phone. Effects are sized in world units, so lift the clamp.
+            psr.maxParticleSize = 3f;
             if (L["render"] is JObject R)
             {
                 switch (Str(R, "mode", "billboard"))

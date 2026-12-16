@@ -394,8 +394,10 @@ def cmd_handoff(a):
         flags.append(f"TOUCHES_FRAME_EDGE in {len(edge)} frame(s), first {edge[0]}")
     if not recipe.get("loop") and stats and stats[-1][0]["content"] > 0.01:
         flags.append("NOT_DISSIPATED: last captured frame still has visible content")
-    if recipe.get("loop") and stats and stats[0][0]["content"] < 0.2 * peak[0]["content"]:
-        flags.append("LOOP_EMPTY_START: loop starts nearly empty")
+    # Frame 0 is t=0 (nothing spawned yet) for every effect; judge the first half second instead.
+    head = [s["content"] for s, _ in stats[: fps // 2 + 1]]
+    if recipe.get("loop") and head and max(head) < 0.2 * peak[0]["content"]:
+        flags.append("LOOP_EMPTY_START: the first 0.5 s stays nearly empty")
     budget = sum(int(L.get("maxParticles", 50)) for L in recipe.get("layers", []))
     limit = (brief.get("budget") or {}).get("maxParticles", 150)
     if budget > limit:
