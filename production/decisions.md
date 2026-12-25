@@ -16,6 +16,16 @@ Entry format:
 
 ---
 
+## 2026-12-25 — This folder is the base for new H5 games
+> "clone thư mục này ra để làm các game mới, giữ nguyên các yêu cầu về tính năng, đồ hoạ, feeling, nhưng src rỗng để làm game mới"
+
+**Why:** The next games should meet the same bar as The Last Wall without repeating
+every request.
+**How to apply:** The requirements, with the user's words, are in
+`design/h5-game-requirements.md` and `docs/portal-requirements.md`. Game code, art, names,
+numbers and the ruined setting of The Last Wall were left out. The scope of each new game
+is still agreed with the user and recorded here before work starts.
+
 ## 2026-11-30 — Games attach as submodules; game content is not ignored
 > "xoá các phần như asset art project đi để lần sau clone lại project khác nhanh hơn chứ không phai ingore làm các project khác k commit được asset, src thì sẽ có repo riêng nên sẽ gắn 1 repo khác vào"
 

@@ -3,6 +3,13 @@
 Indie game development managed through 49 coordinated Claude Code subagents.
 Each agent owns a specific domain, enforcing separation of concerns and quality.
 
+## Game Requirements
+
+**Read `design/h5-game-requirements.md` before designing or building any game here.**
+It holds the user's standing requirements for features, graphics, feel, sound, UI and
+languages. Portal rules (Poki, CrazyGames): `docs/portal-requirements.md`. Every game
+starts from an empty `src/<game>/` with its own name, world, art and numbers.
+
 ## Technology Stack
 
 - **Engine**: [CHOOSE: Web / Godot 4 / Unity / Unreal Engine 5]

@@ -9,6 +9,8 @@ Nền tảng là [Claude Code Game Studios](docs/WORKFLOW-GUIDE.md) **v1.3.0** (
 | Đường dẫn | Nội dung |
 |---|---|
 | `CLAUDE.md` | Điểm vào cho agent: protocol, Studio Rules |
+| `design/h5-game-requirements.md` | Yêu cầu chung cho mọi game H5: tính năng, đồ hoạ, feeling, âm thanh, UI, đa ngôn ngữ |
+| `docs/portal-requirements.md` | Luật của Poki và CrazyGames: build, SDK, quảng cáo, ảnh và video store |
 | `project.yaml` | Cấu hình chính: engine, mode tự động, các category luôn phải hỏi |
 | `.claude/agents/` | 49 agent theo vai trò (director, lead, specialist) |
 | `.claude/skills/` | Các skill gọi bằng `/tên-skill` |
