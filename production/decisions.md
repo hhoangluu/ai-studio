@@ -68,3 +68,10 @@ and game content is not ignored. Commit game work inside the game's repository.
 **Why:** Worktrees are separate folders; engines lock per folder, not per machine.
 **How to apply:** One engine runner per worktree, never "one engine for the
 whole studio" (`.claude/docs/parallel-work.md` §3).
+
+## 2027-01-02 — Poki: no layouts for browser bars or Poki's button
+> "ko cần lo trình duyệt che poki sẽ đặt trong ifame rồi" / "ko cần lo chuyện đó luôn"
+> "note lại trong doc cho studio rồi pushh lên cho các game khác biết là ko cần"
+
+**Why:** Poki shows the game in its own iframe, so this work is wasted.
+**How to apply:** `docs/portal-requirements.md`, "Screens and languages".

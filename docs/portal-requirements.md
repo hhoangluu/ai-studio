@@ -53,6 +53,10 @@ core decides what the portal hears.
 ## Screens and languages
 
 - Fill 640x360, 836x470 and 1031x580, and work on phones and tablets.
+- **Not needed for Poki** (user's decision, 2027-01-02): layouts for a phone screen shortened
+  by the browser's own bars (such as 705x224 on a Samsung S22 held flat), and moving the
+  layout out of the way of Poki's own button at the left edge. Poki puts the game in its
+  own iframe. Do not spend agents or tests on either.
 - English is mandatory. CrazyGames wants listed languages to read well: have a native
   speaker look before listing one.
 
