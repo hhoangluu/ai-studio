@@ -27,6 +27,12 @@ Rules:
 - Games that store art/audio with Git LFS need `git lfs install` on the machine
   before cloning, or the files arrive as pointer stubs.
 - Pushing the game and pushing the studio are both `push_deploy` (always ask).
+- **When the user asks to push the studio, push it.** In a game's folder the `studio` remote
+  has a dead push address (`DISABLED_studio_is_read_only_from_here`). It is there only so
+  that nobody pushes the studio by mistake instead of the game in `src/`; it does not
+  overrule the user. Push with the real address for that one time and leave the lock in
+  place: `git push "$(git remote get-url studio)" <branch>:main`. Only studio files go up,
+  from a branch cut from `studio/main`, never the game's branch.
 - Game-specific rules (engine version, render pipeline, platform) belong in the
   game's own `CLAUDE.md`/`AGENTS.md`, not here. Set `engine.code_root` in
   `project.yaml` to the game's code folder (e.g. `src/<game>/Assets` for Unity).

@@ -75,3 +75,8 @@ whole studio" (`.claude/docs/parallel-work.md` §3).
 
 **Why:** Poki shows the game in its own iframe, so this work is wasted.
 **How to apply:** `docs/portal-requirements.md`, "Screens and languages".
+
+## 2027-01-02 — The studio's push lock is against mistakes only
+> "sửa thành khi tôi yêu cầu push studio thì push, dòng đó là để không ai push nhầm studio thay vì src"
+
+**How to apply:** `src/CLAUDE.md`, "Studio Layout". Asked to push the studio: push. Not asked: never.
