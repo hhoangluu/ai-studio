@@ -32,6 +32,9 @@ above; **[M]** measured on a real machine; **[J]** judgment.
   fails on phones. `mousemove` never does. **[S]** (5)
 - So unlock in `pointerup`, `click` or `keydown`, once, and show a "tap to
   start" screen so the first input has somewhere to go. **[J]**
+- `resume()` **rejects** while a call or another app holds the audio, and the
+  state may then be `"interrupted"`, not `"suspended"`. Test for
+  `!== 'running'` and catch: `docs/web-runtime-errors.md`.
 
 ## Touch, mouse and pen
 

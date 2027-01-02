@@ -62,6 +62,12 @@ above; **[J]** judgment.
   `render.alphaStrategy`. The `inTintEffect` shader attribute is a `vec4` now
   (custom render nodes only). **[S]** (2)
 
+## Faults to guard against
+
+The sound manager's ignored `resume()` refusals and the advanced wrap's throw are the
+same in 3.90.0 and 4.2.1. Fixes: `docs/web-runtime-errors.md`. **[S]** (read in both
+packages' `src/`, 2027-01-02)
+
 ## Driving the game from a test
 
 Phaser runs its own loop (`game.loop`, a `TimeStep` on requestAnimationFrame).

@@ -38,7 +38,9 @@ core decides what the portal hears.
 
 ## Ads
 
-- Commercial breaks only between rounds, on the way **into** gameplay.
+- Commercial breaks only on the way **into** gameplay: a new round, or leaving a pause or
+  settings menu (Poki's review asked for that one). Never between two menus, nor right
+  after a rewarded ad.
 - Rewarded ads only by the player's choice. The normal button beside them has the same or
   larger size, and the same font and colour (CrazyGames). On Poki the reward button has a
   video icon and is never green.
@@ -65,6 +67,7 @@ core decides what the portal hears.
 
 ## Before submitting
 
+- Go through the checklist in `docs/web-runtime-errors.md`: errors real players hit on Poki.
 - Poki: run the zip through the Poki Inspector and read the event log.
 - CrazyGames: test on the Preview tool (on localhost the data module always works and ads
   are placeholders). Select Progress Save, or every data call throws.

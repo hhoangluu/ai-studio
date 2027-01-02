@@ -1,0 +1,73 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { MusicLibrary, nextTrack } from '../../src/audio/musicLibrary';
+
+const BYTES = new ArrayBuffer(8);
+
+function setup() {
+  const deps = {
+    fetch: vi.fn(async (_key: string) => BYTES),
+    decode: vi.fn(async (_data: ArrayBuffer) => 'pcm'),
+    store: vi.fn(),
+    drop: vi.fn(),
+  };
+  return { deps, library: new MusicLibrary<string>(deps) };
+}
+
+describe('MusicLibrary', () => {
+  beforeEach(() => { vi.spyOn(console, 'warn').mockImplementation(() => {}); });
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('test_ensure_overlappingCalls_shareOneDownload', async () => {
+    const { deps, library } = setup();
+    // What a level change mid-download does: ask again while one is running.
+    const results = await Promise.all([library.ensure('a'), library.ensure('a')]);
+    expect(results).toEqual([true, true]);
+    expect(deps.fetch).toHaveBeenCalledTimes(1);
+    expect(deps.store.mock.calls).toEqual([['a', 'pcm']]);
+    expect(library.has('a')).toBe(true);
+  });
+
+  it('test_ensure_failedDownload_isRetriedByTheNextCall', async () => {
+    const { deps, library } = setup();
+    deps.fetch.mockRejectedValueOnce(new Error('offline'));
+    expect(await library.ensure('a')).toBe(false);
+    expect(library.isBroken('a')).toBe(false);
+    expect(await library.ensure('a')).toBe(true);
+  });
+
+  it('test_ensure_undecodableTrack_isNeverFetchedAgain', async () => {
+    const { deps, library } = setup();
+    deps.decode.mockRejectedValue(new Error('Unable to decode audio data'));
+    expect(await library.ensure('a')).toBe(false);
+    expect(await library.ensure('a')).toBe(false);
+    expect(library.isBroken('a')).toBe(true);
+    expect(deps.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('test_release_heldTrack_isDroppedOnceAndCanBeFetchedAgain', async () => {
+    const { deps, library } = setup();
+    await library.ensure('a');
+    library.release('a');
+    library.release('a');
+    expect(deps.drop.mock.calls).toEqual([['a']]);
+    expect(library.has('a')).toBe(false);
+    expect(await library.ensure('a')).toBe(true);
+  });
+});
+
+describe('nextTrack', () => {
+  const LIST = ['a', 'b', 'c'] as const;
+
+  it('test_nextTrack_nothingBroken_rotatesAndWraps', () => {
+    const none = () => false;
+    expect(nextTrack(LIST, null, none)).toBe('a');
+    expect(nextTrack(LIST, 'a', none)).toBe('b');
+    expect(nextTrack(LIST, 'c', none)).toBe('a');
+  });
+
+  it('test_nextTrack_brokenTracks_areSkipped', () => {
+    expect(nextTrack(LIST, 'a', (key) => key === 'b')).toBe('c');
+    expect(nextTrack(LIST, 'a', (key) => key !== 'a')).toBe('a');
+    expect(nextTrack(LIST, 'a', () => true)).toBeNull();
+  });
+});

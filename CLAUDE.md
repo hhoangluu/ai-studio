@@ -7,7 +7,9 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 **Read `design/h5-game-requirements.md` before designing or building any game here.**
 It holds the user's standing requirements for features, graphics, feel, sound, UI and
-languages. Portal rules (Poki, CrazyGames): `docs/portal-requirements.md`. Every game
+languages. Portal rules (Poki, CrazyGames): `docs/portal-requirements.md`. **Web games
+also build in the fixes in `docs/web-runtime-errors.md` from the first build** (sound,
+music, text wrap, WebGL boot; code in `.claude/engines/web/recipes/`). Every game
 starts from an empty `src/<game>/` with its own name, world, art and numbers.
 
 ## Technology Stack

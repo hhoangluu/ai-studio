@@ -1,0 +1,17 @@
+import { describe, expect, it } from 'vitest';
+
+import { safeWrapWidth } from '../../src/ui/wrapWidth';
+
+const FONT = 24;
+
+describe('safeWrapWidth', () => {
+  it('leaves a width with room for text unchanged', () => {
+    expect(safeWrapWidth(300, FONT)).toBe(300);
+  });
+
+  it('never returns less than one glyph, even for a collapsed box', () => {
+    for (const width of [10, 1, 0, -50]) {
+      expect(safeWrapWidth(width, FONT)).toBeGreaterThan(FONT);
+    }
+  });
+});

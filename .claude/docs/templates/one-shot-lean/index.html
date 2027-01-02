@@ -71,7 +71,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
 });
 addEventListener('keyup', e => down.delete(e.code));
-addEventListener('pointerdown', () => startAudio());
+addEventListener('pointerup', () => startAudio()); // a touch's pointerdown does not count as a gesture
 addEventListener('blur', () => down.clear());
 
 // ---- Audio: started on first input, mute on M --------------------------------------------
@@ -82,7 +82,9 @@ function startAudio() {
     const out = ac.createGain(); out.gain.value = muted ? 0 : tune.volume;
     out.connect(ac.destination); audio = { ac, out };
   }
-  if (audio.ac.state === 'suspended') audio.ac.resume();
+  // Not only 'suspended': a call or another app leaves it 'interrupted'. Until that ends the
+  // browser refuses, and the next gesture asks again (docs/web-runtime-errors.md).
+  if (audio.ac.state !== 'running') audio.ac.resume().catch(() => {});
 }
 function setMuted(m) { muted = m; if (audio) audio.out.gain.value = m ? 0 : tune.volume; }
 addEventListener('tune', () => setMuted(muted)); // the tweak panel (an add-on), when added, moved a value: the volume follows

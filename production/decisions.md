@@ -16,6 +16,15 @@ Entry format:
 
 ---
 
+## 2027-01-02 — Fixes found on Poki go into the studio
+> "viết cái fix lỗi audio và các lỗi trên poki vào studio và push để các game khác có thể fix ngay từ đầu"
+
+**Why:** Mahjong Zen met these errors only after its release, on Poki's dashboard and in
+its reviews. Other games should not repeat them.
+**How to apply:** `docs/web-runtime-errors.md` has each fault with its cause, fix and check;
+`.claude/engines/web/recipes/` has the code. Build them in from the first build. A new
+fault found on a portal is added there.
+
 ## 2026-12-25 — This folder is the base for new H5 games
 > "clone thư mục này ra để làm các game mới, giữ nguyên các yêu cầu về tính năng, đồ hoạ, feeling, nhưng src rỗng để làm game mới"
 

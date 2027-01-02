@@ -45,6 +45,13 @@ The three.js pin is the one `.claude/scripts/vendor-three.sh` bundles for a
 one-shot, so a one-shot that grows keeps its version: change both together.
 In each, two same-seed scripted runs match (the second Playwright test).
 
+## Recipes
+
+`recipes/` holds tested files that fix faults real players hit on portals: sound the
+browser refuses to restart, music lost on a scene change, word wrap in a collapsed frame.
+Nothing copies them by itself. `docs/web-runtime-errors.md` says which game needs which
+and where each goes; their tests are stored with `.tmpl` after their names, as above.
+
 ## The scripts
 
 | Script | What it runs |

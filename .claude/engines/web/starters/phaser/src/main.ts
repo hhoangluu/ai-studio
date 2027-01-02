@@ -37,7 +37,9 @@ function startAudio(): void {
     const out = ac.createGain(); out.gain.value = muted ? 0 : config.volume.value;
     out.connect(ac.destination); audio = { ac, out };
   }
-  if (audio.ac.state === 'suspended') void audio.ac.resume();
+  // Not only 'suspended': a call or another app leaves it 'interrupted'. Until that ends the
+  // browser refuses, and the next gesture asks again (docs/web-runtime-errors.md).
+  if (audio.ac.state !== 'running') audio.ac.resume().catch(() => {});
 }
 function setMuted(m: boolean): void { muted = m; if (audio) audio.out.gain.value = m ? 0 : config.volume.value; }
 function tone(freq: number, dur: number, type: OscillatorType = 'square', vol = 0.3): void {

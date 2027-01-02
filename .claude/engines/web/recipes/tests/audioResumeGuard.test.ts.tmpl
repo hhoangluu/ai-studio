@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  AudioResumeGuard, installAudioResumeGuard, type ResumableContext,
+} from '../../src/audio/audioResumeGuard';
+
+const RETRY_MS = 1000;
+
+function refusal(name = 'InvalidStateError'): Error {
+  return Object.assign(new Error('Cannot resume an interrupted AudioContext.'), { name });
+}
+
+/** A context whose native `resume` rejects with `error` while one is set. */
+function harness(error: Error | null) {
+  const native = { calls: 0, error };
+  const clock = { now: 0 };
+  const context = {
+    state: 'interrupted',
+    resume(): Promise<void> {
+      native.calls += 1;
+      if (native.error) return Promise.reject(native.error);
+      context.state = 'running';
+      return Promise.resolve();
+    },
+  };
+  const guard = new AudioResumeGuard(context as ResumableContext, RETRY_MS, () => clock.now);
+  return { context, guard, native, clock };
+}
+
+describe('AudioResumeGuard', () => {
+  it('settles a refusal instead of leaving an unhandled rejection', async () => {
+    const { context } = harness(refusal());
+    await expect(context.resume()).resolves.toBeUndefined();
+  });
+
+  it('asks the browser once per pause, however many frames ask', async () => {
+    const { context, native, clock } = harness(refusal());
+    await context.resume();
+    for (clock.now = 16; clock.now < RETRY_MS; clock.now += 16) await context.resume();
+    expect(native.calls).toBe(1);
+
+    clock.now = RETRY_MS;
+    await context.resume();
+    expect(native.calls).toBe(2);
+  });
+
+  it('asks again at once on a gesture, and recovers', async () => {
+    const { context, guard, native } = harness(refusal());
+    await context.resume();
+    native.error = null;
+    guard.retryNow();
+    expect(native.calls).toBe(2);
+    expect(context.state).toBe('running');
+  });
+
+  it('leaves a running or closed context alone on a gesture', () => {
+    for (const state of ['running', 'closed']) {
+      const { context, guard, native } = harness(null);
+      context.state = state;
+      guard.retryNow();
+      expect(native.calls).toBe(0);
+    }
+  });
+
+  it('still reports an error that is not a refusal', async () => {
+    const { context } = harness(refusal('TypeError'));
+    await expect(context.resume()).rejects.toThrow();
+  });
+});
+
+describe('installAudioResumeGuard', () => {
+  it('asks again on a touch until it is released', () => {
+    let calls = 0;
+    const context = {
+      state: 'interrupted',
+      resume(): Promise<void> { calls += 1; return Promise.reject(refusal()); },
+    };
+    const page = new EventTarget();
+    const release = installAudioResumeGuard(context, page);
+    page.dispatchEvent(new Event('pointerup'));
+    page.dispatchEvent(new Event('keydown'));
+    expect(calls).toBe(2);
+    release();
+    page.dispatchEvent(new Event('pointerup'));
+    expect(calls).toBe(2);
+  });
+});
